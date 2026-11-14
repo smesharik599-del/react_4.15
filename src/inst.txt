@@ -1,0 +1,19 @@
+src/
+│
+├── components/
+│   ├── Header/
+│   ├── ArticleCard/
+│   ├── ArticleList/
+│   ├── Pagination/
+│   └── Loader/
+│
+├── pages/
+│   ├── ArticlesPage/
+│   └── ArticlePage/
+│
+├── services/
+│   └── api.js
+│
+├── App.jsx
+├── main.jsx
+└── index.css
