@@ -4,6 +4,11 @@
 import App from "./App";
 import ArticlesPage from "./pages/ArticlesPage";
 import ArticlePage from "./pages/ArticlePage";
+import SignUpPage from "./pages/SignUpPage";
+// import ProfilePage from "./pages/ProfilePage";
+import SettingsPage from "./pages/SettingsPage";
+import ProfilePage from "./pages/ProfilePage";
+import SignInPage from "./pages/SignInPage";
 // import Home from "./pages/Home";
 // import About from "./pages/About";
 // import Products from "./pages/Products";
@@ -29,6 +34,22 @@ const router = createBrowserRouter([
         path: "articles/:slug",
         element: <ArticlePage  />,
       },
+      {
+        path: 'sign-up',
+        element: <SignUpPage />,
+      },
+      {
+        path: 'profile',
+        element: <ProfilePage />,
+      },
+      {
+        path: 'settings',
+        element: <SettingsPage />,
+      },
+      {
+        path: 'sign-in',
+        element: <SignInPage />,
+      }
     ],
   },
 ]);
