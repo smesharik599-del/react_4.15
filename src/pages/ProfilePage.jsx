@@ -1,26 +1,28 @@
-import { useEffect, useState } from 'react';
-import { useOutletContext } from 'react-router';
+import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router";
 
 function ProfilePage() {
   const { token } = useOutletContext();
   const [user, setUser] = useState(null);
-  const userList = user ? [
-            {value: user.username},
-            {value: user.email},
-            {value: user.bio},
-            {value: user.image}
-        ]:[]
-  
+  const userList = user
+    ? [
+        { value: user.username },
+        { value: user.email },
+        { value: user.bio },
+        { value: user.image },
+      ]
+    : [];
+
   useEffect(() => {
     async function getProfile() {
-      const response = await fetch('https://realworld.habsida.net/api/user', {
+      const response = await fetch("https://realworld.habsida.net/api/user", {
         headers: {
           Authorization: `Token ${token}`,
         },
       });
 
       if (!response.ok) {
-        throw new Error('Wrong');
+        throw new Error("Wrong");
       }
 
       const data = await response.json();
@@ -30,17 +32,15 @@ function ProfilePage() {
     getProfile();
   }, [token]);
 
-
-    
   return (
     <>
-        {user &&(
+      {user && (
         <div>
-         {userList.map((obj, index)=>(
-            <p key = {index}>{obj.value}</p>
-         ))}
-
-        </div>)}
+          {userList.map((obj, index) => (
+            <p key={index}>{obj.value}</p>
+          ))}
+        </div>
+      )}
     </>
   );
 }

@@ -1,13 +1,9 @@
-import { useEffect, useState } from 'react';
-import {
-  useNavigate,
-  useOutletContext,
-  useParams,
-} from 'react-router';
+import { useEffect, useState } from "react";
+import { useNavigate, useOutletContext, useParams } from "react-router";
 
-import ArticleForm from '../components/ArticleForm';
+import ArticleForm from "../components/ArticleForm";
 
-const API = 'https://realworld.habsida.net/api';
+const API = "https://realworld.habsida.net/api";
 
 function EditArticlePage() {
   const { slug } = useParams();
@@ -15,7 +11,7 @@ function EditArticlePage() {
   const navigate = useNavigate();
 
   const [article, setArticle] = useState(null);
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -23,19 +19,16 @@ function EditArticlePage() {
 
     async function getArticle() {
       try {
-        const response = await fetch(
-          `${API}/articles/${slug}`,
-          {
-            headers: {
-              Authorization: `Token ${token}`,
-            },
-          }
-        );
+        const response = await fetch(`${API}/articles/${slug}`, {
+          headers: {
+            Authorization: `Token ${token}`,
+          },
+        });
 
         const result = await response.json();
 
         if (!response.ok) {
-          throw new Error('Failed to load article');
+          throw new Error("Failed to load article");
         }
 
         if (!cancelled) {
@@ -60,22 +53,19 @@ function EditArticlePage() {
   }, [slug, token]);
 
   async function updateArticle(data) {
-    setError('');
+    setError("");
 
     try {
-      const response = await fetch(
-        `${API}/articles/${slug}`,
-        {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Token ${token}`,
-          },
-          body: JSON.stringify({
-            article: data,
-          }),
-        }
-      );
+      const response = await fetch(`${API}/articles/${slug}`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Token ${token}`,
+        },
+        body: JSON.stringify({
+          article: data,
+        }),
+      });
 
       const result = await response.json();
 
@@ -83,7 +73,7 @@ function EditArticlePage() {
         throw new Error(
           result.errors
             ? JSON.stringify(result.errors)
-            : 'Failed to update article'
+            : "Failed to update article",
         );
       }
 

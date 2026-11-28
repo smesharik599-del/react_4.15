@@ -1,23 +1,23 @@
-import { useState } from 'react';
-import { useNavigate, useOutletContext } from 'react-router';
-import ArticleForm from '../components/ArticleForm';
+import { useState } from "react";
+import { useNavigate, useOutletContext } from "react-router";
+import ArticleForm from "../components/ArticleForm";
 
-const API = 'https://realworld.habsida.net/api';
+const API = "https://realworld.habsida.net/api";
 
 function NewArticlePage() {
   const { token } = useOutletContext();
   const navigate = useNavigate();
 
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
 
   async function createArticle(data) {
-    setError('');
+    setError("");
 
     try {
       const response = await fetch(`${API}/articles`, {
-        method: 'POST',
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
           Authorization: `Token ${token}`,
         },
         body: JSON.stringify({
@@ -31,7 +31,7 @@ function NewArticlePage() {
         throw new Error(
           result.errors
             ? JSON.stringify(result.errors)
-            : 'Failed to create article'
+            : "Failed to create article",
         );
       }
 

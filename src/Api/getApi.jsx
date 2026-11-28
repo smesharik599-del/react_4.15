@@ -1,13 +1,35 @@
-export function getApi(limit, offset) {
-    return fetch(`https://realworld.habsida.net/api/articles?limit=${limit}&offset=${offset}`)
-        .then(response => response.json());
+const API = "https://realworld.habsida.net/api";
+
+async function handleResponse(response) {
+  const data = await response.json();
+
+  if (!response.ok) {
+    if (response.status === 429) {
+      throw new Error(
+        "Слишком много запросов. Подожди около минуты и попробуй снова.",
+      );
+    }
+
+    throw new Error(
+      data?.message ||
+        `Ошибка сервера: ${response.status} ${response.statusText}`,
+    );
+  }
+
+  return data;
 }
-export function getArticle(slug) {
-    return fetch(`https://realworld.habsida.net/api/articles/${slug}`)
-        .then(response => {
-            if (!response.ok) {
-                throw new Error('Network response was not ok');
-            }
-            return response.json();
-        });
+
+export async function getApi(limit, offset, signal) {
+  const response = await fetch(
+    `${API}/articles?limit=${limit}&offset=${offset}`,
+    { signal },
+  );
+
+  return handleResponse(response);
+}
+
+export async function getArticle(slug, signal) {
+  const response = await fetch(`${API}/articles/${slug}`, { signal });
+
+  return handleResponse(response);
 }

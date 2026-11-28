@@ -1,22 +1,22 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter } from "react-router";
 
-import App from './App';
+import App from "./App";
 
-import ArticlesPage from './pages/ArticlesPage';
-import ArticlePage from './pages/ArticlePage';
-import SignUpPage from './pages/SignUpPage';
-import SignInPage from './pages/SignInPage';
-import ProfilePage from './pages/ProfilePage';
-import SettingsPage from './pages/SettingsPage';
+import ArticlesPage from "./pages/ArticlesPage";
+import ArticlePage from "./pages/ArticlePage";
+import SignUpPage from "./pages/SignUpPage";
+import SignInPage from "./pages/SignInPage";
+import ProfilePage from "./pages/ProfilePage";
+import SettingsPage from "./pages/SettingsPage";
 
-import NewArticlePage from './pages/NewArticlePage';
-import EditArticlePage from './pages/EditArticlePage';
+import NewArticlePage from "./pages/NewArticlePage";
+import EditArticlePage from "./pages/EditArticlePage";
 
-import PrivateRoute from './components/PrivateRoute';
+import PrivateRoute from "./components/PrivateRoute";
 
 const router = createBrowserRouter([
   {
-    path: '/',
+    path: "/",
     element: <App />,
     children: [
       {
@@ -24,15 +24,15 @@ const router = createBrowserRouter([
         element: <ArticlesPage />,
       },
       {
-        path: 'articles',
+        path: "articles",
         element: <ArticlesPage />,
       },
       {
-        path: 'articles/:slug',
+        path: "articles/:slug",
         element: <ArticlePage />,
       },
       {
-        path: 'articles/:slug/edit',
+        path: "articles/:slug/edit",
         element: (
           <PrivateRoute>
             <EditArticlePage />
@@ -40,7 +40,7 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: 'new-article',
+        path: "new-article",
         element: (
           <PrivateRoute>
             <NewArticlePage />
@@ -48,20 +48,28 @@ const router = createBrowserRouter([
         ),
       },
       {
-        path: 'sign-up',
+        path: "sign-up",
         element: <SignUpPage />,
       },
       {
-        path: 'sign-in',
+        path: "sign-in",
         element: <SignInPage />,
       },
       {
-        path: 'profile',
-        element: <ProfilePage />,
+        path: "profile",
+        element: (
+          <PrivateRoute>
+            <ProfilePage />
+          </PrivateRoute>
+        ),
       },
       {
-        path: 'settings',
-        element: <SettingsPage />,
+        path: "settings",
+        element: (
+          <PrivateRoute>
+            <SettingsPage />
+          </PrivateRoute>
+        ),
       },
     ],
   },

@@ -1,35 +1,98 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import { Routes } from 'react-router'
-import { Link, Outlet } from "react-router";
-import ArticlesPage from './pages/ArticlesPage';
-// import ArticlePage from './pages/ArticlePage';
-import SignUpPage from './pages/SignUpPage';
+import { useEffect, useState } from "react";
+import { Outlet } from "react-router";
+import Header from "./components/Header";
+import "./App.css";
+
 function App() {
-  const [token, setToken] = useState(() => localStorage.getItem('token'));
-  console.log(token)
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
+
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("user")) || null;
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    if (!token) {
+      return;
+    }
+
+    let cancelled = false;
+
+    async function getCurrentUser() {
+      try {
+        const response = await fetch("https://realworld.habsida.net/api/user", {
+          headers: {
+            Authorization: `Token ${token}`,
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error("Не удалось получить пользователя");
+        }
+
+        const data = await response.json();
+
+        if (!cancelled) {
+          setUser(data.user);
+          localStorage.setItem("user", JSON.stringify(data.user));
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.error(error);
+        }
+      }
+    }
+
+    getCurrentUser();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [token]);
+
+  function saveAuthUser(authUser) {
+    localStorage.setItem("token", authUser.token);
+    localStorage.setItem("user", JSON.stringify(authUser));
+
+    setToken(authUser.token);
+    setUser(authUser);
+  }
+
+  function updateUser(updatedUser) {
+    localStorage.setItem("user", JSON.stringify(updatedUser));
+    setUser(updatedUser);
+  }
+
+  function logout() {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    setToken(null);
+    setUser(null);
+  }
+
   return (
     <>
-      <header>
-        {token ? (
-          <nav>
-            <Link to="/new-article">New Article</Link>
-            <Link to="/profile">Profile</Link>
-            <Link to="/settings">Settings</Link>
-          </nav>) : (
-          <nav>
-            <Link to="/sign-up">Sign Up</Link>
-            <Link to="/sign-in">Sign In</Link>
-          </nav>)}
-      </header>
+      <Header token={token} user={user} />
+
       <main>
-          <Outlet context={{ token, setToken }} />
-        </main>
+        <Outlet
+          context={{
+            token,
+            user,
+            setToken,
+            setUser,
+            saveAuthUser,
+            updateUser,
+            logout,
+          }}
+        />
+      </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;
