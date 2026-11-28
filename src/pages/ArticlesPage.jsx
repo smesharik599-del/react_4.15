@@ -53,7 +53,7 @@ function ArticlesPage() {
   return (
     <section className="articles-page">
       <div className="articles-page__banner">
-        <h1>conduit</h1>
+        <h1>RealWorld Blog</h1>
         <p>A place to share your knowledge.</p>
       </div>
 
