@@ -16,6 +16,7 @@ function App() {
       <header>
         {token ? (
           <nav>
+            <Link to="/new-article">New Article</Link>
             <Link to="/profile">Profile</Link>
             <Link to="/settings">Settings</Link>
           </nav>) : (

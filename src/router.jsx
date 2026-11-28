@@ -1,42 +1,59 @@
-
-
-// import Layout from "./components/Layout";
-import App from "./App";
-import ArticlesPage from "./pages/ArticlesPage";
-import ArticlePage from "./pages/ArticlePage";
-import SignUpPage from "./pages/SignUpPage";
-// import ProfilePage from "./pages/ProfilePage";
-import SettingsPage from "./pages/SettingsPage";
-import ProfilePage from "./pages/ProfilePage";
-import SignInPage from "./pages/SignInPage";
-// import Home from "./pages/Home";
-// import About from "./pages/About";
-// import Products from "./pages/Products";
-// import ProductDetails from "./pages/ProductDetails";
 import { createBrowserRouter } from 'react-router';
+
+import App from './App';
+
+import ArticlesPage from './pages/ArticlesPage';
+import ArticlePage from './pages/ArticlePage';
+import SignUpPage from './pages/SignUpPage';
+import SignInPage from './pages/SignInPage';
+import ProfilePage from './pages/ProfilePage';
+import SettingsPage from './pages/SettingsPage';
+
+import NewArticlePage from './pages/NewArticlePage';
+import EditArticlePage from './pages/EditArticlePage';
+
+import PrivateRoute from './components/PrivateRoute';
+
 const router = createBrowserRouter([
   {
-    path: "/",
+    path: '/',
     element: <App />,
-
     children: [
       {
         index: true,
         element: <ArticlesPage />,
       },
-
       {
-        path: "articles",
-        element: <ArticlesPage  />,
+        path: 'articles',
+        element: <ArticlesPage />,
       },
-
       {
-        path: "articles/:slug",
-        element: <ArticlePage  />,
+        path: 'articles/:slug',
+        element: <ArticlePage />,
+      },
+      {
+        path: 'articles/:slug/edit',
+        element: (
+          <PrivateRoute>
+            <EditArticlePage />
+          </PrivateRoute>
+        ),
+      },
+      {
+        path: 'new-article',
+        element: (
+          <PrivateRoute>
+            <NewArticlePage />
+          </PrivateRoute>
+        ),
       },
       {
         path: 'sign-up',
         element: <SignUpPage />,
+      },
+      {
+        path: 'sign-in',
+        element: <SignInPage />,
       },
       {
         path: 'profile',
@@ -46,10 +63,6 @@ const router = createBrowserRouter([
         path: 'settings',
         element: <SettingsPage />,
       },
-      {
-        path: 'sign-in',
-        element: <SignInPage />,
-      }
     ],
   },
 ]);
